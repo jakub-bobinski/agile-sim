@@ -4,6 +4,7 @@ import type { Task } from "~/features/board/types";
 import { INTERN_TICK_MS } from "~/features/skills/ai-intern";
 import { getClickPower, getSkillOptions } from "~/features/skills/skill-rules";
 import type { SkillId } from "~/features/skills/types";
+import { SPRINT_BANNER_MS } from "~/features/sprint/sprint-complete";
 import {
   getSprintProgress,
   getSprintReward,
@@ -30,6 +31,18 @@ export function useGame(initialTasks: Task[], backlog: BacklogInput[]) {
     };
   }, [hasInterns]);
 
+  useEffect(() => {
+    if (!state.completedSprint) return;
+
+    const timeoutId = setTimeout(() => {
+      dispatch({ type: "sprintBannerDismissed" });
+    }, SPRINT_BANNER_MS);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [state.completedSprint]);
+
   function clickTask(taskId: string) {
     dispatch({ type: "taskClicked", taskId });
   }
@@ -45,6 +58,7 @@ export function useGame(initialTasks: Task[], backlog: BacklogInput[]) {
   return {
     tasks: state.tasks,
     sprintNumber: state.sprintNumber,
+    completedSprint: state.completedSprint,
     points: state.points,
     clickPower: getClickPower(state.skillLevels),
     sprintProgress: getSprintProgress(state.tasks),

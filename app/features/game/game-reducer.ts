@@ -6,6 +6,10 @@ import { applyUpgrade, getClickPower } from "~/features/skills/skill-rules";
 import type { SkillId, SkillLevels } from "~/features/skills/types";
 import { createSprintTasks } from "~/features/sprint/create-sprint-tasks";
 import {
+  type CompletedSprint,
+  createCompletedSprint,
+} from "~/features/sprint/sprint-complete";
+import {
   getSprintReward,
   isSprintComplete,
 } from "~/features/sprint/sprint-rules";
@@ -17,13 +21,15 @@ export type GameState = {
   skillLevels: SkillLevels;
   interns: Intern[];
   backlog: BacklogInput[];
+  completedSprint: CompletedSprint | null;
 };
 
 export type GameAction =
   | { type: "taskClicked"; taskId: string }
   | { type: "taskDroppedToWontDo"; taskId: string }
   | { type: "skillUpgraded"; skillId: SkillId }
-  | { type: "internsWorked" };
+  | { type: "internsWorked" }
+  | { type: "sprintBannerDismissed" };
 
 export function createInitialGameState(
   tasks: Task[],
@@ -36,6 +42,7 @@ export function createInitialGameState(
     points: 0,
     skillLevels: { clickPower: 0, aiIntern: 0 },
     interns: [],
+    completedSprint: null,
   };
 }
 
@@ -70,6 +77,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       );
       return finishSprintIfComplete({ ...state, tasks, interns });
     }
+
+    case "sprintBannerDismissed": {
+      return { ...state, completedSprint: null };
+    }
   }
 }
 
@@ -77,11 +88,13 @@ function finishSprintIfComplete(state: GameState): GameState {
   if (!isSprintComplete(state.tasks)) return state;
 
   const sprintNumber = state.sprintNumber + 1;
+  const reward = getSprintReward(state.sprintNumber, state.tasks);
   return {
     ...state,
     sprintNumber,
-    points: state.points + getSprintReward(state.sprintNumber, state.tasks),
+    points: state.points + reward,
     tasks: createSprintTasks(sprintNumber, state.backlog),
     interns: state.interns.map(() => ({ taskId: null })),
+    completedSprint: createCompletedSprint(state.sprintNumber, reward),
   };
 }
