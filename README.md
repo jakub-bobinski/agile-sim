@@ -79,7 +79,7 @@ Game (`tests/e2e/game.spec.ts`, starts from a saved game in localStorage, so tas
 - finishing all tasks completes the sprint and gives points
 - upgrade buttons are disabled without enough points
 - Click Power upgrade costs points and makes clicks stronger
-- AI Intern works on tasks by itself, max level is shown
+- AI Intern works on tasks by itself
 - moving a high priority task to Won't Do lowers the reward
 - progress stays after a page reload
 

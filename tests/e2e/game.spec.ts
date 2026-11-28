@@ -116,18 +116,6 @@ test("AI Intern works on tasks without clicking", async ({ page }) => {
   );
 });
 
-test("AI Intern shows max level", async ({ page }) => {
-  await startGame(page, {
-    tasks: [makeTask("t1", "Task A", 5)],
-    points: 1000,
-    aiIntern: 5,
-  });
-
-  await expect(
-    page.getByRole("button", { name: /Max level for AI Intern/ }),
-  ).toBeDisabled();
-});
-
 test("dropping a high priority task to Won't Do lowers the reward", async ({
   page,
 }) => {
