@@ -22,21 +22,23 @@ export function isSprintComplete(tasks: Task[]): boolean {
   return tasks.length > 0 && tasks.every(isTaskClosed);
 }
 
-const SPRINTS_PER_REWARD_STEP = 3;
+const CLICKS_PER_POINT = 50;
 
-export function getBaseSprintReward(sprintNumber: number): number {
-  return 1 + Math.floor(sprintNumber / SPRINTS_PER_REWARD_STEP);
+export function getBaseSprintReward(tasks: Task[]): number {
+  return Math.ceil(getSprintClicks(tasks).required / CLICKS_PER_POINT);
 }
 
-export function getWontDoPenalty(sprintNumber: number, tasks: Task[]): number {
-  const totalWeight = tasks
+export function getWontDoPenalty(tasks: Task[]): number {
+  const weightedClicks = tasks
     .filter((task) => task.status === "wont-do")
-    .reduce((sum, task) => sum + WONT_DO_PENALTY_WEIGHT[task.priority], 0);
-  return Math.floor(totalWeight * getBaseSprintReward(sprintNumber));
+    .reduce(
+      (sum, task) =>
+        sum + WONT_DO_PENALTY_WEIGHT[task.priority] * task.requiredProgress,
+      0,
+    );
+  return Math.ceil(weightedClicks / CLICKS_PER_POINT);
 }
 
-export function getSprintReward(sprintNumber: number, tasks: Task[]): number {
-  return (
-    getBaseSprintReward(sprintNumber) - getWontDoPenalty(sprintNumber, tasks)
-  );
+export function getSprintReward(tasks: Task[]): number {
+  return getBaseSprintReward(tasks) - getWontDoPenalty(tasks);
 }

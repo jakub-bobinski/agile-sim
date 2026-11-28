@@ -57,7 +57,7 @@ export function Column({
       onDragOver={onDropTask ? handleDragOver : undefined}
       onDragLeave={onDropTask ? handleDragLeave : undefined}
       onDrop={onDropTask ? handleDrop : undefined}
-      className={`flex min-h-96 flex-col rounded-xl p-3 transition-colors ${dropStyles}`}
+      className={`flex h-150 flex-col rounded-xl p-3 transition-colors lg:h-[calc(100dvh-13rem)] lg:min-h-80 ${dropStyles}`}
     >
       <h2
         id={headingId}
@@ -68,7 +68,7 @@ export function Column({
           {tasks.length}
         </span>
       </h2>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto mask-b-from-80% pb-10">
         {tasks.map((task) => (
           <li key={task.id}>
             <TaskCard

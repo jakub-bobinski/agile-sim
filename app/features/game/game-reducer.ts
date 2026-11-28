@@ -94,7 +94,7 @@ function finishSprintIfComplete(state: GameState): GameState {
   if (!isSprintComplete(state.tasks)) return state;
 
   const sprintNumber = state.sprintNumber + 1;
-  const reward = getSprintReward(state.sprintNumber, state.tasks);
+  const reward = getSprintReward(state.tasks);
   return {
     ...state,
     sprintNumber,

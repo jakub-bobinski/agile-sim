@@ -14,7 +14,7 @@ export const SKILL_CONFIG: Record<SkillId, SkillConfig> = {
     name: "Click Power",
     description: "Each click (yours and your interns') adds more progress.",
     baseCost: 2,
-    costGrowth: 1.6,
+    costGrowth: 1.4,
   },
   aiIntern: {
     name: "AI Intern",

@@ -62,7 +62,7 @@ export function useGame(initialState: GameState) {
     points: state.points,
     clickPower: getClickPower(state.skillLevels),
     sprintProgress: getSprintProgress(state.tasks),
-    sprintReward: getSprintReward(state.sprintNumber, state.tasks),
+    sprintReward: getSprintReward(state.tasks),
     skillOptions: getSkillOptions(state.skillLevels, state.points),
     clickTask,
     dropTaskToWontDo,

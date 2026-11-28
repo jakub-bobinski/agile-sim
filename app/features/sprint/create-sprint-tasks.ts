@@ -214,7 +214,7 @@ export const DEFAULT_TASK_CONTENT: BacklogInput[] = [
 export const TASKS_PER_SPRINT = 5;
 const MIN_REQUIRED_CLICKS = 3;
 const MAX_REQUIRED_CLICKS = 15;
-const DIFFICULTY_GROWTH = 1.12;
+const DIFFICULTY_GROWTH = 1.06;
 
 function getDifficultyMultiplier(sprintNumber: number): number {
   return DIFFICULTY_GROWTH ** (sprintNumber - 1);
@@ -246,7 +246,8 @@ export function createSprintTasks(
   pool: BacklogInput[],
 ): Task[] {
   const source = pool.length > 0 ? pool : DEFAULT_TASK_CONTENT;
+  const taskCount = TASKS_PER_SPRINT + sprintNumber - 1;
   return shuffle(source)
-    .slice(0, TASKS_PER_SPRINT)
+    .slice(0, taskCount)
     .map((content, index) => createTask(content, sprintNumber, index));
 }
