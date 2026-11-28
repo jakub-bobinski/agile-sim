@@ -1,24 +1,29 @@
 import type { Route } from "./+types/home";
 import { fetchBacklogItems } from "~/features/backlog/api-client";
 import { Game } from "~/features/game/Game";
-import { createSprintTasks } from "~/features/sprint/create-sprint-tasks";
+import { createInitialGameState } from "~/features/game/game-reducer";
+import { loadGameProgress } from "~/features/game/game-storage";
 
 export function meta() {
   return [{ title: "Agile Sim" }];
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
+export async function clientLoader({ request }: Route.ClientLoaderArgs) {
   const backlog = await fetchBacklogItems(request.url);
-  return { backlog, tasks: createSprintTasks(1, backlog) };
+  return { initialState: createInitialGameState(backlog, loadGameProgress()) };
+}
+
+export function HydrateFallback() {
+  return (
+    <p className="py-12 text-center text-sm text-stone-500">Loading game…</p>
+  );
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { backlog, tasks } = loaderData;
-
   return (
     <>
       <h1 className="sr-only">Agile Sim game</h1>
-      <Game initialTasks={tasks} backlog={backlog} />
+      <Game initialState={loaderData.initialState} />
     </>
   );
 }

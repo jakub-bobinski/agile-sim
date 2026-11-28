@@ -24,6 +24,8 @@ export type GameState = {
   completedSprint: CompletedSprint | null;
 };
 
+export type GameProgress = Omit<GameState, "backlog" | "completedSprint">;
+
 export type GameAction =
   | { type: "taskClicked"; taskId: string }
   | { type: "taskDroppedToWontDo"; taskId: string }
@@ -32,11 +34,15 @@ export type GameAction =
   | { type: "sprintBannerDismissed" };
 
 export function createInitialGameState(
-  tasks: Task[],
   backlog: BacklogInput[],
+  savedProgress: GameProgress | null,
 ): GameState {
+  if (savedProgress) {
+    return { ...savedProgress, backlog, completedSprint: null };
+  }
+
   return {
-    tasks,
+    tasks: createSprintTasks(1, backlog),
     backlog,
     sprintNumber: 1,
     points: 0,
