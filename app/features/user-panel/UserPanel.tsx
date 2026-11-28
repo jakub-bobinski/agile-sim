@@ -18,13 +18,17 @@ export function UserPanel({ clickPower, points }: UserPanelProps) {
       <dl className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between rounded-lg bg-stone-50 px-3 py-2">
           <dt className="text-sm text-stone-600">Power</dt>
-          <dd className="text-lg font-semibold text-stone-900 tabular-nums">
+          <dd
+            data-testid="stat-power"
+            className="text-lg font-semibold text-stone-900 tabular-nums"
+          >
             {clickPower}
           </dd>
         </div>
         <div className="flex items-baseline justify-between rounded-lg bg-stone-50 px-3 py-2">
           <dt className="text-sm text-stone-600">Points</dt>
           <dd
+            data-testid="stat-points"
             className={`text-lg font-semibold tabular-nums ${points < 0 ? "text-rose-600" : "text-stone-900"}`}
           >
             {points}

@@ -25,6 +25,7 @@ export function SprintBar({ sprintNumber, progress, reward }: SprintBarProps) {
         </h2>
         <div className="flex items-baseline gap-3">
           <span
+            data-testid="sprint-reward"
             className={`rounded px-2 py-0.5 text-xs font-medium tabular-nums ${rewardStyles}`}
           >
             Reward: {rewardText}
