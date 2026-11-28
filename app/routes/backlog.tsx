@@ -28,14 +28,14 @@ export default function BacklogPage({ loaderData }: Route.ComponentProps) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Backlog</h1>
-          <p className="text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-stone-900">Backlog</h1>
+          <p className="text-sm text-stone-600">
             Sprints in the game draw their tasks from these items.
           </p>
         </div>
         <Link
           to="/backlog/new"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
+          className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700"
         >
           New item
         </Link>
@@ -50,7 +50,7 @@ export default function BacklogPage({ loaderData }: Route.ComponentProps) {
       >
         <label
           htmlFor="priority-filter"
-          className="text-sm font-medium text-slate-700"
+          className="text-sm font-medium text-stone-700"
         >
           Priority
         </label>
@@ -60,7 +60,7 @@ export default function BacklogPage({ loaderData }: Route.ComponentProps) {
           name="priority"
           defaultValue={priority}
           disabled={!isHydrated}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+          className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm"
         >
           <option value="all">all</option>
           {PRIORITIES.map((option) => (
@@ -72,7 +72,7 @@ export default function BacklogPage({ loaderData }: Route.ComponentProps) {
       </Form>
 
       {items.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
           No backlog items
           {priority === "all" ? "" : ` with ${priority} priority`}.
         </p>

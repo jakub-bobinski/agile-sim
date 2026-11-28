@@ -49,7 +49,7 @@ export function Column({
     ? isOver
       ? "bg-rose-100 ring-2 ring-rose-400"
       : "bg-rose-50 ring-2 ring-rose-200 ring-dashed"
-    : "bg-slate-100";
+    : "bg-stone-200/60";
 
   return (
     <section
@@ -61,10 +61,10 @@ export function Column({
     >
       <h2
         id={headingId}
-        className="mb-3 flex items-center justify-between px-1 text-sm font-semibold tracking-wide text-slate-700 uppercase"
+        className="mb-3 flex items-center justify-between px-1 text-sm font-semibold tracking-wide text-stone-700 uppercase"
       >
         {title}
-        <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-600">
+        <span className="rounded-full bg-white px-2 py-0.5 text-xs text-stone-600">
           {tasks.length}
         </span>
       </h2>

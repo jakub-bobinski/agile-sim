@@ -33,11 +33,11 @@ export default function NewBacklogItemPage({
 }: Route.ComponentProps) {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4">
-      <Link to="/backlog" className="text-sm text-blue-700 hover:underline">
+      <Link to="/backlog" className="text-sm text-brand-700 hover:underline">
         ← Back to backlog
       </Link>
-      <h1 className="text-2xl font-bold text-slate-900">New backlog item</h1>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h1 className="text-2xl font-bold text-stone-900">New backlog item</h1>
+      <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
         <BacklogForm
           submitLabel="Create item"
           fieldErrors={actionData?.fieldErrors}
