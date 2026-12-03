@@ -14,7 +14,7 @@ type BacklogFormProps = {
 const EMPTY: BacklogInput = { title: "", description: "", priority: "medium" };
 
 const inputStyles =
-  "mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none aria-invalid:border-rose-500 aria-invalid:ring-rose-500/30";
+  "mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none aria-invalid:border-rose-500 aria-invalid:ring-rose-500/30";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -47,7 +47,7 @@ export function BacklogForm({
       )}
 
       <div>
-        <label htmlFor="title" className="text-sm font-medium text-slate-700">
+        <label htmlFor="title" className="text-sm font-medium text-stone-700">
           Title
         </label>
         <input
@@ -66,7 +66,7 @@ export function BacklogForm({
       <div>
         <label
           htmlFor="description"
-          className="text-sm font-medium text-slate-700"
+          className="text-sm font-medium text-stone-700"
         >
           Description
         </label>
@@ -88,7 +88,7 @@ export function BacklogForm({
       <div>
         <label
           htmlFor="priority"
-          className="text-sm font-medium text-slate-700"
+          className="text-sm font-medium text-stone-700"
         >
           Priority
         </label>
@@ -112,7 +112,7 @@ export function BacklogForm({
       <button
         type="submit"
         disabled={isSaving || !isHydrated}
-        className="self-start rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-wait disabled:bg-blue-400"
+        className="self-start rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-wait disabled:bg-brand-400"
       >
         {isSaving ? "Saving…" : submitLabel}
       </button>

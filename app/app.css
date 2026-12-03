@@ -1,1 +1,32 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f4f1ea;
+
+  --color-brand-50: #effaf6;
+  --color-brand-100: #d8f1e8;
+  --color-brand-200: #b3e2d3;
+  --color-brand-300: #82cdb7;
+  --color-brand-400: #4fb196;
+  --color-brand-500: #2e957b;
+  --color-brand-600: #217863;
+  --color-brand-700: #1d6151;
+  --color-brand-800: #1a4e43;
+  --color-brand-900: #173f37;
+
+  --animate-pop-in: pop-in 300ms ease-out;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

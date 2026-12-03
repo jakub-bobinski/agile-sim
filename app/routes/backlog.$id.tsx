@@ -69,25 +69,25 @@ export default function BacklogItemPage({
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4">
-      <Link to="/backlog" className="text-sm text-blue-700 hover:underline">
+      <Link to="/backlog" className="text-sm text-brand-700 hover:underline">
         ← Back to backlog
       </Link>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="flex items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold break-words text-slate-900">
+          <h1 className="text-2xl font-bold break-words text-stone-900">
             {item.title}
           </h1>
           <PriorityBadge priority={item.priority} />
         </div>
-        <p className="mt-2 text-slate-700">{item.description}</p>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-2 text-stone-700">{item.description}</p>
+        <p className="mt-3 text-xs text-stone-500">
           #{item.id} · created {item.createdAt}
         </p>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="mb-4 text-lg font-semibold text-slate-900">Edit</h2>
+      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="mb-4 text-lg font-semibold text-stone-900">Edit</h2>
         {actionData?.saved && (
           <p
             role="status"
@@ -106,7 +106,7 @@ export default function BacklogItemPage({
       </section>
 
       <section className="rounded-xl border border-rose-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Danger zone</h2>
+        <h2 className="text-lg font-semibold text-stone-900">Danger zone</h2>
         {actionData?.deleteError && (
           <p role="alert" className="mt-2 text-sm text-rose-700">
             {actionData.deleteError}

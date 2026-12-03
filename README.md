@@ -73,6 +73,16 @@ Browser (`tests/e2e`):
 - API returns 500 on delete → "Deleting failed" (mocked)
 - no network while saving → error page
 
+Game (`tests/e2e/game.spec.ts`, starts from a saved game in localStorage, so tasks are not random):
+
+- clicking a task adds progress
+- finishing all tasks completes the sprint and gives points
+- upgrade buttons are disabled without enough points
+- Click Power upgrade costs points and makes clicks stronger
+- AI Intern works on tasks by itself
+- moving a high priority task to Won't Do lowers the reward
+- progress stays after a page reload
+
 Tests also run in GitHub Actions.
 
 ## API

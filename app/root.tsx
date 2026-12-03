@@ -12,13 +12,14 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./app.css";
 
 function navLinkStyles({ isActive }: { isActive: boolean }) {
   if (isActive) {
-    return "rounded-md bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700";
+    return "rounded-md bg-brand-50 px-3 py-1.5 text-sm font-medium text-brand-700";
   }
-  return "rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900";
+  return "rounded-md px-3 py-1.5 text-sm font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900";
 }
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -33,10 +34,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen bg-slate-50">
-        <header className="border-b border-slate-200 bg-white">
+      <body className="min-h-screen bg-paper text-stone-900">
+        <header className="border-b border-stone-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
-            <Link to="/" className="text-lg font-bold text-slate-900">
+            <Link to="/" className="text-lg font-bold text-stone-900">
               Agile Sim
             </Link>
             <nav aria-label="Main">
@@ -75,10 +76,10 @@ export function Layout({ children }: { children: ReactNode }) {
             }
           >
             {isLoading && (
-              <span className="flex items-center gap-3 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-lg ring-1 ring-slate-200">
+              <span className="flex items-center gap-3 rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-lg ring-1 ring-stone-200">
                 <span
                   aria-hidden="true"
-                  className="size-5 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600"
+                  className="size-5 animate-spin rounded-full border-2 border-brand-200 border-t-brand-600"
                 />
                 Loading…
               </span>
@@ -116,11 +117,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       role="alert"
       className="mx-auto max-w-lg rounded-xl border border-rose-200 bg-white p-6 text-center shadow-sm"
     >
-      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-sm text-slate-600">{details}</p>
+      <h1 className="text-xl font-bold text-stone-900">{title}</h1>
+      <p className="mt-2 text-sm text-stone-600">{details}</p>
       <Link
         to="/backlog"
-        className="mt-4 inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="mt-4 inline-block rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
       >
         Back to backlog
       </Link>

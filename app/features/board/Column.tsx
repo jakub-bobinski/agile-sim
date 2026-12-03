@@ -49,7 +49,7 @@ export function Column({
     ? isOver
       ? "bg-rose-100 ring-2 ring-rose-400"
       : "bg-rose-50 ring-2 ring-rose-200 ring-dashed"
-    : "bg-slate-100";
+    : "bg-stone-200/60";
 
   return (
     <section
@@ -57,18 +57,18 @@ export function Column({
       onDragOver={onDropTask ? handleDragOver : undefined}
       onDragLeave={onDropTask ? handleDragLeave : undefined}
       onDrop={onDropTask ? handleDrop : undefined}
-      className={`flex min-h-96 flex-col rounded-xl p-3 transition-colors ${dropStyles}`}
+      className={`flex h-150 flex-col rounded-xl p-3 transition-colors lg:h-[calc(100dvh-13rem)] lg:min-h-80 ${dropStyles}`}
     >
       <h2
         id={headingId}
-        className="mb-3 flex items-center justify-between px-1 text-sm font-semibold tracking-wide text-slate-700 uppercase"
+        className="mb-3 flex items-center justify-between px-1 text-sm font-semibold tracking-wide text-stone-700 uppercase"
       >
         {title}
-        <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-600">
+        <span className="rounded-full bg-white px-2 py-0.5 text-xs text-stone-600">
           {tasks.length}
         </span>
       </h2>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto mask-b-from-80% pb-10">
         {tasks.map((task) => (
           <li key={task.id}>
             <TaskCard

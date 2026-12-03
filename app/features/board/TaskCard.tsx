@@ -1,5 +1,5 @@
 import type { DragEvent } from "react";
-import { PriorityBadge } from "~/components/ui/PriorityBadge";
+import { PriorityBadge, priorityStripe } from "~/components/ui/PriorityBadge";
 import type { Difficulty } from "./difficulty";
 import { canMarkWontDo, isTaskClosed } from "./task-rules";
 import type { Task } from "./types";
@@ -31,7 +31,7 @@ export function TaskCard({
   const percent = Math.min(100, (task.progress / task.requiredProgress) * 100);
   const isClosed = isTaskClosed(task);
   const isDraggable = canMarkWontDo(task);
-  const closedText = isClosed ? "line-through decoration-slate-400" : "";
+  const closedText = isClosed ? "line-through decoration-stone-400" : "";
 
   function handleDragStart(event: DragEvent<HTMLButtonElement>) {
     event.dataTransfer.setData(TASK_ID_MIME, task.id);
@@ -47,32 +47,32 @@ export function TaskCard({
       draggable={isDraggable}
       onDragStart={isDraggable ? handleDragStart : undefined}
       onDragEnd={isDraggable ? onDragEnd : undefined}
-      className="block w-full cursor-pointer rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm transition select-none hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none active:scale-[0.98] disabled:cursor-default disabled:bg-slate-50 disabled:opacity-60 disabled:shadow-none disabled:hover:shadow-none disabled:active:scale-100"
+      className={`block w-full cursor-pointer rounded-lg border border-l-4 border-stone-200 bg-white p-3 text-left shadow-sm transition select-none hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none active:scale-[0.98] disabled:cursor-default disabled:bg-stone-50 disabled:opacity-60 disabled:shadow-none disabled:hover:shadow-none disabled:active:scale-100 ${priorityStripe[task.priority]}`}
       data-testid={dataTestId}
     >
       <span className="flex items-start justify-between gap-2">
-        <span className={`text-sm font-semibold text-slate-900 ${closedText}`}>
+        <span className={`text-sm font-semibold text-stone-900 ${closedText}`}>
           {task.title}
         </span>
         <PriorityBadge priority={task.priority} />
       </span>
-      <span className={`mt-1 block text-xs text-slate-600 ${closedText}`}>
+      <span className={`mt-1 block text-xs text-stone-600 ${closedText}`}>
         {task.description}
       </span>
       <span className="mt-3 flex items-center justify-between text-xs">
         <span className={`font-medium ${difficultyStyles[difficulty]}`}>
           {difficulty}
         </span>
-        <span className="text-slate-500 tabular-nums">
+        <span className="text-stone-500 tabular-nums">
           {task.progress} / {task.requiredProgress}
         </span>
       </span>
       <span
         aria-hidden="true"
-        className="mt-1 block h-1.5 overflow-hidden rounded-full bg-slate-100"
+        className="mt-1 block h-1.5 overflow-hidden rounded-full bg-stone-100"
       >
         <span
-          className="block h-full rounded-full bg-blue-500 transition-[width] duration-150"
+          className="block h-full rounded-full bg-brand-500 transition-[width] duration-150"
           style={{ width: `${percent}%` }}
         />
       </span>
